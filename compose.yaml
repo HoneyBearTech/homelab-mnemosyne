@@ -244,7 +244,7 @@ services:
   # (saved scripts, settings) is in CONFIG_ROOT/dbgate/config.
   dbgate:
     <<: *hardened
-    image: dbgate/dbgate:7.3.6@sha256:adb32bb7e0de948d1ffccbc9639014741e1f6d750f7fddd800af651777922953
+    image: dbgate/dbgate:7.3.7@sha256:098af65d331385ccb4df54b328284a12f0b8083c2594e3dd041a6b27b699875f
     container_name: dbgate
     user: ${PUID:?set PUID in .env}:${PGID:?set PGID in .env}
     read_only: true
