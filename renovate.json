@@ -19,7 +19,7 @@
   ],
   "timezone": "Etc/UTC",
   "schedule": [
-    "* 6-9 * * 1"
+    "* * * * 1"
   ],
   "assignees": [
     "HoneyBearTech"
@@ -137,6 +137,18 @@
         "diun/images.yml"
       ],
       "pinDigests": false
+    },
+    {
+      "description": [
+        "A new major version of an app image can migrate its data one way, and a merge deploys it: Renovate opens the pull request and the maintainer merges it, after reading the release notes and taking a backup."
+      ],
+      "matchManagers": [
+        "docker-compose"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false
     },
     {
       "description": [

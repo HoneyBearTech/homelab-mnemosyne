@@ -8,6 +8,9 @@ All notable changes to homelab-mnemosyne are documented here. The format follows
 
 ### Changed
 
+- Renovate may open its weekly updates during the whole of Monday instead of only 06:00 to 10:00 UTC, a window
+  its runs could miss. New major versions of the services (the engines' already waited) no longer merge by
+  themselves: Renovate opens the pull request and the maintainer merges it.
 - **Renovate replaces Dependabot for version updates.** `.github/dependabot.yml` is gone; Renovate (`renovate.json`)
   proposes updates on a Monday schedule and merges patch, minor and major updates and image rebuilds once every
   required check passes, as before. New versions wait three days after their release where the registry reports a

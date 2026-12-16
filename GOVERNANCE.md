@@ -32,11 +32,11 @@ reasoning, and may change course. Because the code is MIT-licensed, you can alwa
 | Contributor | Anyone who opens an issue or pull request | Follow [CONTRIBUTING.md](CONTRIBUTING.md) (coding standards, tests, sign-off, no secrets or network details) and the [Code of Conduct](CODE_OF_CONDUCT.md); report vulnerabilities privately. |
 | Security reporter | Anyone who reports a vulnerability | Report privately and allow time for a fix before disclosing, as described in [SECURITY.md](SECURITY.md). |
 
-Automated tools also take part: Renovate proposes updates to the stack's images, the Python check tools and the
-GitHub Actions (patch, minor and major updates and image rebuilds merge automatically once every required check
-passes, except the database engines', which the maintainer merges by hand at a quiet time; a merge deploys to the
-maintainer's server), and
-CI with the Compose policy check, CodeQL, dependency review and OpenSSF Scorecard check every change.
+Automated tools also take part: Renovate proposes updates to the stack's images, the Python check tools and the GitHub
+Actions (updates and image rebuilds merge automatically once every required check passes, except the database engines'
+and new major versions of the other services, which the maintainer merges by hand at a quiet time; a merge deploys to
+the maintainer's server), and CI with the Compose policy check, CodeQL, dependency review and OpenSSF Scorecard check
+every change.
 
 ## Access to sensitive resources
 
