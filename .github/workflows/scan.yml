@@ -78,7 +78,7 @@ jobs:
           IMAGE: ${{ matrix.image }}
         run: |
           docker run --rm -v "$PWD:/out" -v "$HOME/.docker:/docker-config:ro" -e DOCKER_CONFIG=/docker-config \
-            aquasec/trivy:0.75.0@sha256:af6acf9a6b85dfe389a1941505c0ce9efef52a4719635e1a962f022a3d855daa \
+            aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
             image --image-src remote --platform linux/amd64 --scanners vuln --severity HIGH,CRITICAL \
             --ignore-unfixed --no-progress --format sarif --output /out/trivy.sarif "$IMAGE"
           jq -r '"\(.runs[0].results | length) finding(s)"' trivy.sarif
