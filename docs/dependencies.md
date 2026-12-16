@@ -21,16 +21,17 @@ all hashes come with the pull request.
 
 ## Tracking dependencies
 
-- **Renovate** ([`renovate.json`](../renovate.json)) checks weekly (Mondays, 06:00 to 10:00 UTC) and opens a pull
-  request for each new image version or digest, tool version and Action version. It reads `compose.yaml`,
-  `diun/images.yml` (the engines' tags only), `requirements-dev.txt`, the workflows (Actions, and the images that
-  `docker run` steps start), and `.gitlab-ci.yml`, and nothing else. Its commits are made through GitHub's API, so
-  they're signed, and carry a DCO sign-off. Dependabot alerts stay on; Dependabot no longer opens version updates,
-  and `.github/dependabot.yml` is gone. Each rule in `renovate.json` says why in its `description`.
-- **Patch, minor and major updates merge automatically**, except the engines': Renovate turns on GitHub's
-  auto-merge for each of its pull requests, so they're squash-merged once every required check has passed (CI with
-  the Compose policy check and the smoke test, CodeQL, dependency review, DCO). Nothing skips a check, and a failing
-  update stays open for the maintainer. Image rebuilds (a new digest under the same tag) merge the same way.
+- **Renovate** ([`renovate.json`](../renovate.json)) checks weekly (all of Monday, UTC: it runs only every few hours,
+  so a shorter window can pass without a run) and opens a pull request for each new image version or digest, tool
+  version and Action version. It reads `compose.yaml`, `diun/images.yml` (the engines' tags only),
+  `requirements-dev.txt`, the workflows (Actions, and the images that `docker run` steps start), and `.gitlab-ci.yml`,
+  and nothing else. Its commits are made through GitHub's API, so they're signed, and carry a DCO sign-off. Dependabot
+  alerts stay on; Dependabot no longer opens version updates, and `.github/dependabot.yml` is gone. Each rule in
+  `renovate.json` says why in its `description`.
+- **Updates merge automatically**, except the engines' and new major versions of the other services: Renovate turns on
+  GitHub's auto-merge for each of its pull requests, so they're squash-merged once every required check has passed (CI
+  with the Compose policy check and the smoke test, CodeQL, dependency review, DCO). Nothing skips a check, and a
+  failing update stays open for the maintainer. Image rebuilds (a new digest under the same tag) merge the same way.
 - **The engines never merge by themselves.** PostgreSQL's and MariaDB's pull requests (rebuilds, patches, minor
   versions) wait for the maintainer to merge them at a quiet time, since a new engine version restarts every app's
   database. Only a new major version of an engine is held back until you tick it on the Dependency Dashboard; a new
@@ -40,6 +41,8 @@ all hashes come with the pull request.
   `renovate.json` still needs a careful review. Renovate moves
   the engines' tags in `diun/images.yml` in the same pull request as `compose.yaml`; Diun's entries carry no digest,
   so a rebuild changes only `compose.yaml`. Diun's Discord alerts stay.
+- **A new major version of another service** (the exporters, dbgate, Diun) waits for the maintainer too: Renovate opens
+  its pull request and never merges it. Majors of the tools, Actions and CI images still merge automatically.
 - **A new version waits three days after its release** (`minimumReleaseAge`, where the registry reports a release
   date; a version whose registry reports none is proposed without the wait), so a release that is pulled or fixed
   within days doesn't reach the server. Fixes for vulnerability alerts skip the wait. An image rebuild skips it too:
@@ -58,7 +61,7 @@ all hashes come with the pull request.
   (Actions bumps included), so image pulls count against the maintainer's account; the smoke test logs out before
   any container starts.
 - **A merge deploys.** The maintainer's server follows `main` with a pull agent, so every merge, the automatic ones
-  included, reaches it within minutes. The nightly backup is behind a major update that migrates data.
+  included, reaches it within minutes. Take a backup before merging an update that migrates data.
 - **Dependency review** blocks a pull request that adds or changes a Python or Actions dependency with a known
   vulnerability of moderate severity or higher, or a license outside the allowlist.
 
