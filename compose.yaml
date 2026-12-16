@@ -147,7 +147,7 @@ services:
   # backup of the system tables, the first time a new version starts.
   mariadb:
     <<: *hardened
-    image: mariadb:11.8.9-noble@sha256:e1d5495f445654134f226f55a41ce0da227116f6f27f283101f405c794d841fc
+    image: mariadb:12.3.3-noble@sha256:4aaf88b3106382c8c18e49f0cec60267be618fc22f858c4503afb2a2555afed3
     container_name: mariadb
     user: ${PUID:?set PUID in .env}:${PGID:?set PGID in .env}
     read_only: true
