@@ -23,7 +23,7 @@
     # or a beta (19beta1-trixie).
     - ^(1[89]|[2-9][0-9])\.[0-9]+-trixie$
 
-- name: docker.io/library/mariadb:12.3.3-noble
+- name: docker.io/library/mariadb:12.3.4-noble
   watch_repo: true
   # No max_tags: a later series' patches would otherwise crowd out the next 11.8 patch.
   include_tags:
